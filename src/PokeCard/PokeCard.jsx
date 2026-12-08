@@ -22,7 +22,13 @@ const typeColors = {
   fairy: "#D685AD",
 };
 
-export function PokeCard({ pokeId, pokeName, pokeImgLink, pokeType }) {
+export function PokeCard({
+  pokeId,
+  pokeName,
+  pokeImgLink,
+  pokeType,
+  inSquad = false,
+}) {
   return (
     <Link
       to={`/pokemon/${encodeURIComponent(pokeName)}`}
@@ -43,6 +49,7 @@ export function PokeCard({ pokeId, pokeName, pokeImgLink, pokeType }) {
           <section className={styles.id}>#{pokeId}</section>
           <p className={styles.name}>{pokeName}</p>
           <p className={styles.type}>{pokeType}</p>
+          {inSquad && <span>Dans l'équipe</span>}
         </div>
       </article>
     </Link>

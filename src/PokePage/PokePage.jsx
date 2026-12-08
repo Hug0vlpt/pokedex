@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useSquad } from "../squad";
+import styles from "./PokePage.module.css";
 
 export default function PokePage() {
   const { name } = useParams();
@@ -8,6 +10,9 @@ export default function PokePage() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState(false);
+
+  const squad = useSquad((state) => state.pokemons);
+  const addPokemon = useSquad((state) => state.addPokemon);
 
   useEffect(() => {
     let cancelled = false;
@@ -84,40 +89,94 @@ export default function PokePage() {
     pokemon.sprites.other?.["official-artwork"]?.front_default ??
     pokemon.sprites.front_default;
 
+  const inSquad = squad.some((poke) => poke.id === pokemon.id);
+  const squadFull = squad.length >= 6;
+  const primaryType = pokemon.types[0]?.type.name ?? "unknown";
+
+  function handleAdd() {
+    addPokemon({
+      id: pokemon.id,
+      name: pokemon.name,
+      type: primaryType,
+      image,
+    });
+  }
+
   return (
-    <main>
-      <Link to="/">← Retour à la liste</Link>
+    <main className={styles.page}>
+      <Link className={styles.backLink} to="/">
+        ← Retour à la liste
+      </Link>
 
-      <h1>
-        #{pokemon.id} {species?.name ?? pokemon.name}
-      </h1>
+      <section className={styles.card}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.number}>Pokémon #{pokemon.id}</p>
+            <h1>{species?.name ?? pokemon.name}</h1>
+          </div>
 
-      <p>{species?.description}</p>
+          {image && (
+            <img className={styles.image} src={image} alt={pokemon.name} />
+          )}
+        </header>
 
-      <nav aria-label="Navigation entre Pokémon">
-        {pokemon.id > 1 && (
-          <Link to={`/pokemon/${pokemon.id - 1}`}>← Pokémon précédent</Link>
+        {species?.description && (
+          <p className={styles.description}>{species.description}</p>
         )}
 
-        {pokemon.id < 151 && (
-          <Link to={`/pokemon/${pokemon.id + 1}`}>Pokémon suivant →</Link>
-        )}
-      </nav>
+        <nav
+          className={styles.navigation}
+          aria-label="Navigation entre Pokémon"
+        >
+          {pokemon.id > 1 ? (
+            <Link to={`/pokemon/${pokemon.id - 1}`}>← Pokémon précédent</Link>
+          ) : (
+            <span />
+          )}
 
-      {image && <img src={image} alt={pokemon.name} />}
+          {pokemon.id < 151 && (
+            <Link to={`/pokemon/${pokemon.id + 1}`}>Pokémon suivant →</Link>
+          )}
+        </nav>
 
-      <p>Types : {pokemon.types.map(({ type }) => type.name).join(", ")}</p>
-      <p>Taille : {(pokemon.height / 10).toFixed(1)} m</p>
-      <p>Poids : {(pokemon.weight / 10).toFixed(1)} kg</p>
+        <div className={styles.details}>
+          <p>
+            <strong>Types :</strong>{" "}
+            {pokemon.types.map(({ type }) => type.name).join(", ")}
+          </p>
+          <p>
+            <strong>Taille :</strong> {(pokemon.height / 10).toFixed(1)} m
+          </p>
+          <p>
+            <strong>Poids :</strong> {(pokemon.weight / 10).toFixed(1)} kg
+          </p>
+        </div>
 
-      <h2>Statistiques</h2>
-      <ul>
-        {pokemon.stats.map(({ stat, base_stat }) => (
-          <li key={stat.name}>
-            {stat.name}: {base_stat}
-          </li>
-        ))}
-      </ul>
+        <section className={styles.statsSection}>
+          <h2>Statistiques</h2>
+          <ul className={styles.statsList}>
+            {pokemon.stats.map(({ stat, base_stat }) => (
+              <li className={styles.stat} key={stat.name}>
+                <span>{stat.name}</span>
+                <strong>{base_stat}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <button
+          className={styles.squadButton}
+          type="button"
+          onClick={handleAdd}
+          disabled={inSquad || squadFull}
+        >
+          {inSquad
+            ? "Déjà dans l'équipe"
+            : squadFull
+              ? "Équipe complète"
+              : "Ajouter à l'équipe"}
+        </button>
+      </section>
     </main>
   );
 }

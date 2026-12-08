@@ -1,0 +1,142 @@
+.page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
+}
+
+.backLink {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover,
+.navigation a:hover {
+  text-decoration: underline;
+}
+
+.card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgb(31 41 55 / 10%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.number {
+  margin: 0;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.header h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-transform: capitalize;
+}
+
+.image {
+  width: min(35%, 180px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #eff6ff;
+  border-radius: 50%;
+}
+
+.description {
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-block: 1px solid #e5e7eb;
+}
+
+.navigation a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.details p {
+  margin: 0;
+  padding: 0.8rem;
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.statsSection h2 {
+  margin-bottom: 0.75rem;
+}
+
+.statsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #f3f6fb;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+
+.squadButton {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: #DB2;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.squadButton:hover:not(:disabled) {
+  background: #EC6;
+}
+
+.squadButton:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.25rem;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+}

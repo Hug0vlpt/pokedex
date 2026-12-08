@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import PokeCard from "../PokeCard/PokeCard";
+import { useSquad } from "../squad";
 import styles from "./PokeList.module.css";
 
 export function PokeList() {
@@ -9,6 +10,7 @@ export function PokeList() {
   const [retry, setRetry] = useState(0);
 
   const imgApiUrl = import.meta.env.VITE_POKE_IMG_API;
+  const squad = useSquad((state) => state.pokemons);
 
   useEffect(() => {
     let cancelled = false;
@@ -72,6 +74,8 @@ export function PokeList() {
       {pokemon.map((poke) => {
         const pokeId = Number(poke.url.split("/").filter(Boolean).pop());
 
+        const inSquad = squad.some((member) => member.id === pokeId);
+
         return (
           <PokeCard
             key={poke.url}
@@ -79,6 +83,7 @@ export function PokeList() {
             pokeName={poke.name}
             pokeType={poke.type}
             pokeImgLink={`${imgApiUrl}/${pokeId}.png`}
+            inSquad={inSquad}
           />
         );
       })}
