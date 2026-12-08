@@ -1,0 +1,30 @@
+.card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid palegoldenrod;
+  border-radius: 4px;
+  padding: 1rem;
+  gap: 4rem;
+  background-color: palegreen;
+}
+
+.cardImg {
+  width: 80px;
+  height: auto;
+}
+
+.id {
+  font-style: italic;
+  color: #222;
+}
+
+.name {
+  font-weight: 600;
+  color: #111;
+}
+
+.type {
+  color: #222;
+}
