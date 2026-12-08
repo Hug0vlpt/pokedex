@@ -1,16 +1,21 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import "./App.css";
+import { Link, Route, Routes } from "react-router-dom";
 import PokeList from "./PokeList/PokeList";
+import PokePage from "./PokePage/PokePage";
+import NotFoundPage from "./NotFoundPage/NotFoundPage";
+import "./App.css";
 
-function App() {
-  console.log("Pokédex");
-
+export function App() {
   return (
     <>
-      <PokeList />
+      <header>
+        <Link to="/">Pokédex</Link>
+      </header>
+
+      <Routes>
+        <Route path="/" element={<PokeList />} />
+        <Route path="/pokemon/:name" element={<PokePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </>
   );
 }

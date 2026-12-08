@@ -1,4 +1,5 @@
 import styles from "./PokeCard.module.css";
+import { Link } from "react-router-dom";
 
 const typeColors = {
   normal: "#A8A77A",
@@ -23,23 +24,28 @@ const typeColors = {
 
 export function PokeCard({ pokeId, pokeName, pokeImgLink, pokeType }) {
   return (
-    <article
-      className={styles.card}
-      style={{ backgroundColor: typeColors[pokeType] ?? "#eee" }}
+    <Link
+      to={`/pokemon/${encodeURIComponent(pokeName)}`}
+      className={styles.cardLink}
     >
-      <div>
-        <img
-          className={styles.cardImg}
-          src={pokeImgLink}
-          alt={`${pokeName} image`}
-        />
-      </div>
-      <div>
-        <section className={styles.id}>#{pokeId}</section>
-        <p className={styles.name}>{pokeName}</p>
-        <p className={styles.type}>{pokeType}</p>
-      </div>
-    </article>
+      <article
+        className={styles.card}
+        style={{ backgroundColor: typeColors[pokeType] ?? "#eee" }}
+      >
+        <div>
+          <img
+            className={styles.cardImg}
+            src={pokeImgLink}
+            alt={`${pokeName} image`}
+          />
+        </div>
+        <div>
+          <section className={styles.id}>#{pokeId}</section>
+          <p className={styles.name}>{pokeName}</p>
+          <p className={styles.type}>{pokeType}</p>
+        </div>
+      </article>
+    </Link>
   );
 }
 
