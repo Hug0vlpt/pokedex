@@ -12,7 +12,7 @@ export function App() {
   return (
     <>
       <header className="header">
-        <Link to="/" className="link">
+        <Link to="/pokedex" className="link">
           Pokédex
         </Link>
         <Link to="/equipe" className="link">
@@ -21,7 +21,7 @@ export function App() {
       </header>
 
       <Routes>
-        <Route path="/" element={<PokeList />} />
+        <Route path="/pokedex" element={<PokeList />} />
         <Route path="/pokemon/:name" element={<PokePage />} />
         <Route path="/equipe" element={<Squad />} />
         <Route path="*" element={<NotFoundPage />} />

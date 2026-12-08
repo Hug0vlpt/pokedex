@@ -104,7 +104,7 @@ export default function PokePage() {
 
   return (
     <main className={styles.page}>
-      <Link className={styles.backLink} to="/">
+      <Link className={styles.backLink} to="/pokedex">
         ← Retour à la liste
       </Link>
 
